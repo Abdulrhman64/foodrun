@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bde6kycn6k3pi"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_erw1h"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_74m8o"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_erw1h"]
+size = Vector2(384, 16)
+
+[node name="fan" type="Area2D" unique_id=771390338 groups=["hazard"]]
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=1718283122]
+position = Vector2(0, 8)
+scale = Vector2(384.00003, 16)
+mesh = SubResource("QuadMesh_erw1h")
+
+[node name="MeshInstance2D2" type="MeshInstance2D" parent="." unique_id=1736913604]
+position = Vector2(-4.7683716e-07, -8)
+scale = Vector2(15.999999, 48)
+mesh = SubResource("QuadMesh_74m8o")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=921780327]
+position = Vector2(0, 8)
+shape = SubResource("RectangleShape2D_erw1h")

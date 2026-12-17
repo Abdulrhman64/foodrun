@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://bkkkrkawvxixh"]
+
+[ext_resource type="Texture2D" uid="uid://bjawcfuaua7a1" path="res://icon.svg" id="1_844vu"]
+[ext_resource type="Script" uid="uid://bvr3xga7o7ao5" path="res://scripts/kid.gd" id="1_umm34"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_erw1h"]
+size = Vector2(96, 96)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tv0cb"]
+size = Vector2(178, 24)
+
+[node name="kid" type="CharacterBody2D" unique_id=719422701 groups=["player"]]
+script = ExtResource("1_umm34")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=592820648]
+position = Vector2(-1.9073486e-06, -9.536743e-07)
+scale = Vector2(0.74999994, 0.74999994)
+texture = ExtResource("1_844vu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1906256572]
+shape = SubResource("RectangleShape2D_erw1h")
+
+[node name="slamarea" type="Area2D" parent="." unique_id=82214812]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="slamarea" unique_id=2034817903]
+position = Vector2(0, 36)
+shape = SubResource("RectangleShape2D_tv0cb")
+disabled = true
+
+[node name="slamt" type="Timer" parent="slamarea" unique_id=917410990]
+wait_time = 0.4
+
+[connection signal="timeout" from="slamarea/slamt" to="." method="_on_slamt_timeout"]

@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://8fkkoj7b2nn2"]
+
+[ext_resource type="Script" uid="uid://di8ua5ob15443" path="res://scripts/chunk_1.gd" id="1_2qmpl"]
+[ext_resource type="Texture2D" uid="uid://bjawcfuaua7a1" path="res://icon.svg" id="1_om6i8"]
+[ext_resource type="PackedScene" uid="uid://cpx2k1x1j6tmn" path="res://scenes/bad/ball.tscn" id="3_om6i8"]
+[ext_resource type="PackedScene" uid="uid://bde6kycn6k3pi" path="res://scenes/bad/fan.tscn" id="3_wamw5"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_tv0cb"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_erw1h"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_erw1h"]
+size = Vector2(1152, 66)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tv0cb"]
+size = Vector2(226, 20)
+
+[node name="chunk5" type="Node2D" unique_id=783851744]
+script = ExtResource("1_2qmpl")
+metadata/_edit_vertical_guides_ = [-576.0, 576.0]
+metadata/_edit_horizontal_guides_ = [-320.0, 320.0]
+
+[node name="bg" type="MeshInstance2D" parent="." unique_id=1434586272]
+modulate = Color(0.13817629, 0.16250774, 0, 1)
+z_index = -2
+position = Vector2(-3.2424927e-05, -1.3113022e-05)
+scale = Vector2(1152.0001, 656.00006)
+mesh = SubResource("QuadMesh_tv0cb")
+
+[node name="floor" type="StaticBody2D" parent="." unique_id=434125888]
+position = Vector2(0, 312)
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="floor" unique_id=193153132]
+modulate = Color(0.32579562, 0.3257957, 0, 1)
+position = Vector2(-2.18153e-05, -21.999996)
+scale = Vector2(1152, 67.99999)
+mesh = SubResource("QuadMesh_erw1h")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="floor" unique_id=2137601196]
+position = Vector2(0, -23)
+shape = SubResource("RectangleShape2D_erw1h")
+
+[node name="fan" parent="." unique_id=771390338 instance=ExtResource("3_wamw5")]
+position = Vector2(-288, -296)
+
+[node name="ball" parent="." unique_id=1065491292 instance=ExtResource("3_om6i8")]
+position = Vector2(184, 256)
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=1191357412]
+position = Vector2(576, 256)
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1250289240]
+position = Vector2(584, 0)
+
+[node name="prop" type="StaticBody2D" parent="." unique_id=1490698119]
+
+[node name="prop" type="Sprite2D" parent="prop" unique_id=1764887228]
+modulate = Color(0.3751296, 0.33260313, 0, 1)
+z_index = -1
+position = Vector2(-192, 8)
+scale = Vector2(1.7343748, 1.7500001)
+texture = ExtResource("1_om6i8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="prop" unique_id=1649260901]
+position = Vector2(-193, -64)
+shape = SubResource("RectangleShape2D_tv0cb")
+one_way_collision = true
+
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

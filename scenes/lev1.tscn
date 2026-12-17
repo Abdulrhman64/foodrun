@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://jvwk3uja1n1g"]
+
+[ext_resource type="PackedScene" uid="uid://bkkkrkawvxixh" path="res://scenes/kid.tscn" id="1_1icdf"]
+[ext_resource type="Script" uid="uid://caco2awx56v73" path="res://scripts/cspawner.gd" id="2_ijfxx"]
+[ext_resource type="PackedScene" uid="uid://2jr03md3gkdw" path="res://scenes/chunks/chunk_1.tscn" id="3_u1c7v"]
+[ext_resource type="PackedScene" uid="uid://dxx051asyky53" path="res://scenes/chunks/chunk_2.tscn" id="4_bpegq"]
+[ext_resource type="PackedScene" uid="uid://dqotuywe8p470" path="res://scenes/chunks/chunk_3.tscn" id="5_ikhtc"]
+[ext_resource type="PackedScene" uid="uid://c7hsueq28f1e0" path="res://scenes/chunks/chunk_4.tscn" id="6_4tih1"]
+[ext_resource type="PackedScene" uid="uid://8fkkoj7b2nn2" path="res://scenes/chunks/chunk_5.tscn" id="7_7gk31"]
+[ext_resource type="PackedScene" uid="uid://cyg1j8jr5876b" path="res://scenes/chunks/chunk_6.tscn" id="8_rehgp"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_erw1h"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_erw1h"]
+size = Vector2(1152, 8)
+
+[node name="Room" type="Node2D" unique_id=740085370]
+
+[node name="floor" type="StaticBody2D" parent="." unique_id=987057341]
+position = Vector2(0, 320)
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="floor" unique_id=614108891]
+modulate = Color(0, 0.3715577, 0.37155762, 1)
+position = Vector2(-9.536743e-05, 3.75)
+scale = Vector2(1151.9999, 8.5)
+mesh = SubResource("QuadMesh_erw1h")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="floor" unique_id=1451066889]
+position = Vector2(0, 4)
+shape = SubResource("RectangleShape2D_erw1h")
+
+[node name="kid" parent="." unique_id=719422701 instance=ExtResource("1_1icdf")]
+position = Vector2(-464, 256)
+
+[node name="Camera2D" type="Camera2D" parent="kid" unique_id=642836166]
+position = Vector2(464, -256)
+limit_top = -324
+limit_bottom = 324
+
+[node name="cspawner" type="Node2D" parent="." unique_id=2015852452 node_paths=PackedStringArray("player")]
+script = ExtResource("2_ijfxx")
+cscenes = Array[PackedScene]([ExtResource("3_u1c7v"), ExtResource("4_bpegq"), ExtResource("5_ikhtc"), ExtResource("6_4tih1"), ExtResource("7_7gk31"), ExtResource("8_rehgp")])
+player = NodePath("../kid")
