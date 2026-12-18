@@ -1,0 +1,146 @@
+[gd_scene format=3 uid="uid://dxsol8eyq8eb1"]
+
+[ext_resource type="Texture2D" uid="uid://bemehp7m0oqy2" path="res://assets/heli.png" id="1_qjira"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_23o62"]
+atlas = ExtResource("1_qjira")
+region = Rect2(0, 0, 120, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gswjw"]
+atlas = ExtResource("1_qjira")
+region = Rect2(0, 80, 120, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6ijga"]
+atlas = ExtResource("1_qjira")
+region = Rect2(0, 160, 120, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iaync"]
+atlas = ExtResource("1_qjira")
+region = Rect2(0, 240, 120, 80)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_erw1h"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_23o62")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gswjw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6ijga")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iaync")
+}],
+"loop": 2,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_erw1h"]
+size = Vector2(80, 48)
+
+[sub_resource type="Animation" id="Animation_60dm0"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CollisionShape2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-128, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MeshInstance2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-128, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("MeshInstance2D:flip_h")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_qjira"]
+resource_name = "fly"
+length = 1.5666667
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CollisionShape2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.5666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-128, 0), Vector2(128, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MeshInstance2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.5666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-128, 0), Vector2(127.999985, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("MeshInstance2D:flip_h")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.033333335, 1.5333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_23o62"]
+_data = {
+&"RESET": SubResource("Animation_60dm0"),
+&"fly": SubResource("Animation_qjira")
+}
+
+[node name="heli" type="Area2D" unique_id=1450763363 groups=["hazard"]]
+
+[node name="MeshInstance2D" type="AnimatedSprite2D" parent="." unique_id=1584151512]
+modulate = Color(0.07787504, 0.31561652, 1, 1)
+position = Vector2(-128, 0)
+scale = Vector2(0.6666667, 0.6)
+sprite_frames = SubResource("SpriteFrames_erw1h")
+frame_progress = 0.12697658
+flip_h = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1069573797]
+position = Vector2(-128, 0)
+shape = SubResource("RectangleShape2D_erw1h")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=806409450]
+libraries/ = SubResource("AnimationLibrary_23o62")
+autoplay = &"fly"

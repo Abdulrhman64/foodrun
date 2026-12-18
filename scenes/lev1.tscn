@@ -8,6 +8,8 @@
 [ext_resource type="PackedScene" uid="uid://c7hsueq28f1e0" path="res://scenes/chunks/chunk_4.tscn" id="6_4tih1"]
 [ext_resource type="PackedScene" uid="uid://8fkkoj7b2nn2" path="res://scenes/chunks/chunk_5.tscn" id="7_7gk31"]
 [ext_resource type="PackedScene" uid="uid://cyg1j8jr5876b" path="res://scenes/chunks/chunk_6.tscn" id="8_rehgp"]
+[ext_resource type="PackedScene" uid="uid://cs55hy40qtxkd" path="res://scenes/chunks/end.tscn" id="9_bpegq"]
+[ext_resource type="PackedScene" uid="uid://c2pboq7oms5gj" path="res://scenes/vending_machine.tscn" id="10_ikhtc"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_erw1h"]
 
@@ -41,3 +43,147 @@ limit_bottom = 324
 script = ExtResource("2_ijfxx")
 cscenes = Array[PackedScene]([ExtResource("3_u1c7v"), ExtResource("4_bpegq"), ExtResource("5_ikhtc"), ExtResource("6_4tih1"), ExtResource("7_7gk31"), ExtResource("8_rehgp")])
 player = NodePath("../kid")
+ks = ExtResource("9_bpegq")
+vends = ExtResource("10_ikhtc")
+
+[node name="ui" type="CanvasLayer" parent="." unique_id=491249389]
+
+[node name="regular" type="Control" parent="ui" unique_id=2035856799]
+layout_mode = 3
+anchors_preset = 0
+offset_top = -8.0
+offset_right = 1152.0
+offset_bottom = 320.0
+
+[node name="lifel" type="Label" parent="ui/regular" unique_id=168303538]
+layout_mode = 0
+offset_top = 56.0
+offset_right = 1152.0
+offset_bottom = 128.0
+theme_override_font_sizes/font_size = 40
+text = "Life: 3"
+horizontal_alignment = 1
+
+[node name="pause" type="Button" parent="ui/regular" unique_id=2061610087]
+process_mode = 3
+layout_mode = 0
+offset_left = 544.0
+offset_top = 16.0
+offset_right = 608.0
+offset_bottom = 56.0
+text = "pause"
+
+[node name="death" type="Control" parent="ui" unique_id=1899127406]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+
+[node name="ColorRect" type="ColorRect" parent="ui/death" unique_id=1343642811]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0.1254902, 0.1254902, 0.1254902, 0.8)
+
+[node name="Label" type="Label" parent="ui/death" unique_id=32462482]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 256.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 100
+text = "you dead"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="ui/death" unique_id=569701633]
+layout_mode = 0
+offset_top = 408.0
+offset_right = 1152.0
+offset_bottom = 608.0
+theme_override_font_sizes/font_size = 60
+text = "Reset"
+
+[node name="vend" type="Control" parent="ui" unique_id=380338648]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+
+[node name="ColorRect" type="ColorRect" parent="ui/vend" unique_id=62122019]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0.1254902, 0.1254902, 0.1254902, 0.8)
+
+[node name="Label" type="Label" parent="ui/vend" unique_id=177686615]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 152.0
+theme_override_font_sizes/font_size = 70
+text = "Vending Machine"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="speed" type="Button" parent="ui/vend" unique_id=318769168]
+process_mode = 3
+layout_mode = 0
+offset_left = 128.0
+offset_top = 256.0
+offset_right = 448.0
+offset_bottom = 512.0
+theme_override_font_sizes/font_size = 40
+text = "Speed Boost"
+
+[node name="heal" type="Button" parent="ui/vend" unique_id=24756565]
+process_mode = 3
+layout_mode = 0
+offset_left = 704.0
+offset_top = 256.0
+offset_right = 1024.0
+offset_bottom = 512.0
+theme_override_font_sizes/font_size = 40
+text = "Heal"
+
+[node name="win" type="Control" parent="ui" unique_id=161413126]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+
+[node name="ColorRect" type="ColorRect" parent="ui/win" unique_id=1577645951]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0.1254902, 0.1254902, 0.1254902, 0.8)
+
+[node name="Label" type="Label" parent="ui/win" unique_id=340305381]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 256.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+theme_override_font_sizes/font_size = 100
+text = "you win"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="ui/win" unique_id=13744998]
+process_mode = 3
+layout_mode = 0
+offset_top = 408.0
+offset_right = 1152.0
+offset_bottom = 608.0
+theme_override_font_sizes/font_size = 60
+text = "Reset"
+
+[connection signal="pressed" from="ui/regular/pause" to="kid" method="_on_pause_pressed"]
+[connection signal="pressed" from="ui/death/Button" to="kid" method="_on_button_pressed"]
+[connection signal="pressed" from="ui/vend/speed" to="kid" method="_on_speed_pressed"]
+[connection signal="pressed" from="ui/vend/heal" to="kid" method="_on_heal_pressed"]
+[connection signal="pressed" from="ui/win/Button" to="kid" method="_on_button_pressed"]

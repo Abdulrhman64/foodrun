@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dok1aslpglm8f"]
+
+[ext_resource type="Script" uid="uid://scppwevgs47d" path="res://scripts/hazspawn.gd" id="1_byrba"]
+[ext_resource type="PackedScene" uid="uid://cpx2k1x1j6tmn" path="res://scenes/bad/ball.tscn" id="1_ec3pl"]
+[ext_resource type="PackedScene" uid="uid://cff51u1666s7a" path="res://scenes/bad/lego.tscn" id="2_byrba"]
+[ext_resource type="PackedScene" uid="uid://bde6kycn6k3pi" path="res://scenes/bad/fan.tscn" id="3_7v312"]
+[ext_resource type="PackedScene" uid="uid://dxsol8eyq8eb1" path="res://scenes/bad/heli.tscn" id="4_vawrx"]
+
+[node name="hazspawn" type="Node2D" unique_id=892244517]
+script = ExtResource("1_byrba")
+
+[node name="ball" parent="." unique_id=1065491292 instance=ExtResource("1_ec3pl")]
+
+[node name="lego" parent="." unique_id=2008379586 instance=ExtResource("2_byrba")]
+
+[node name="fan" parent="." unique_id=771390338 instance=ExtResource("3_7v312")]
+
+[node name="heli" parent="." unique_id=1450763363 instance=ExtResource("4_vawrx")]

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cpx2k1x1j6tmn"]
 
-[sub_resource type="SphereMesh" id="SphereMesh_erw1h"]
+[ext_resource type="Script" uid="uid://0bh1ou6sjiqv" path="res://scripts/ball.gd" id="1_5ivrt"]
+[ext_resource type="Texture2D" uid="uid://lyqp0q1pak81" path="res://assets/ball.png" id="1_mpd5p"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_erw1h"]
 radius = 32.0
@@ -68,12 +69,12 @@ _data = {
 }
 
 [node name="ball" type="Area2D" unique_id=1065491292 groups=["hazard"]]
+script = ExtResource("1_5ivrt")
 
-[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=1124053858]
-modulate = Color(5.7275593e-06, 0.57312924, 1.92523e-07, 1)
+[node name="MeshInstance2D" type="Sprite2D" parent="." unique_id=201666265]
 position = Vector2(-5.722046e-06, -32)
-scale = Vector2(64.57257, 64.50001)
-mesh = SubResource("SphereMesh_erw1h")
+scale = Vector2(0.79999995, 0.8)
+texture = ExtResource("1_mpd5p")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1381086448]
 position = Vector2(0, -32)

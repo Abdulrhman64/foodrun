@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://di8ua5ob15443" path="res://scripts/chunk_1.gd" id="1_ge66m"]
 [ext_resource type="Texture2D" uid="uid://bjawcfuaua7a1" path="res://icon.svg" id="1_nbv3s"]
-[ext_resource type="PackedScene" uid="uid://cpx2k1x1j6tmn" path="res://scenes/bad/ball.tscn" id="2_nbv3s"]
+[ext_resource type="PackedScene" uid="uid://dok1aslpglm8f" path="res://scenes/hazspawn.tscn" id="3_ge66m"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_tv0cb"]
 
@@ -39,9 +39,6 @@ mesh = SubResource("QuadMesh_erw1h")
 position = Vector2(0, -23)
 shape = SubResource("RectangleShape2D_erw1h")
 
-[node name="ball" parent="." unique_id=1065491292 instance=ExtResource("2_nbv3s")]
-position = Vector2(416, 256)
-
 [node name="Marker2D" type="Marker2D" parent="." unique_id=1932049423]
 position = Vector2(576, 256)
 
@@ -54,7 +51,7 @@ scale = Vector2(1.8749996, 2.015625)
 
 [node name="prop" type="Sprite2D" parent="prop" unique_id=1764887228]
 modulate = Color(0.37646142, 0.578766, 0.54391855, 1)
-z_index = -1
+z_index = -2
 texture = ExtResource("1_nbv3s")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="prop" unique_id=1788928874]
@@ -62,4 +59,20 @@ position = Vector2(-0.7333336, -26.829456)
 shape = SubResource("RectangleShape2D_tv0cb")
 one_way_collision = true
 
+[node name="hazspawn" parent="." unique_id=892244517 instance=ExtResource("3_ge66m")]
+
+[node name="ball" parent="hazspawn" index="0" unique_id=1065491292]
+position = Vector2(-496, 256)
+
+[node name="lego" parent="hazspawn" index="1" unique_id=2008379586]
+position = Vector2(280, 256)
+
+[node name="fan" parent="hazspawn" index="2" unique_id=771390338]
+position = Vector2(-224, -296)
+
+[node name="heli" parent="hazspawn" index="3" unique_id=1450763363]
+position = Vector2(280, -128)
+
 [connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]
+
+[editable path="hazspawn"]

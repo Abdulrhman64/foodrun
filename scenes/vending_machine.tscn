@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://c2pboq7oms5gj"]
+
+[ext_resource type="Texture2D" uid="uid://bjawcfuaua7a1" path="res://icon.svg" id="1_b56hl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_erw1h"]
+size = Vector2(192, 352)
+
+[node name="Vending Machine" type="Area2D" unique_id=1600599062 groups=["vend"]]
+metadata/_edit_horizontal_guides_ = [256.0]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1859383307]
+modulate = Color(2.7083335, 2.7083335, 2.7083335, 1)
+z_index = -1
+position = Vector2(0, 80)
+scale = Vector2(1.5, 2.75)
+texture = ExtResource("1_b56hl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2014205650]
+position = Vector2(0, 80)
+shape = SubResource("RectangleShape2D_erw1h")
