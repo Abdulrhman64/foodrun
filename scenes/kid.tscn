@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" uid="uid://bvr3xga7o7ao5" path="res://scripts/kid.gd" id="1_umm34"]
 [ext_resource type="Texture2D" uid="uid://c3q6h035xpauo" path="res://assets/playersheet.png" id="2_umm34"]
+[ext_resource type="AudioStream" uid="uid://c7koultssrlkx" path="res://sound/click.mp3" id="3_mnfw6"]
+[ext_resource type="AudioStream" uid="uid://c5irewivwtqbx" path="res://sound/jump.mp3" id="4_5xe0b"]
+[ext_resource type="AudioStream" uid="uid://doy5xvgi1f58w" path="res://sound/run.mp3" id="5_hsv3e"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_pwcak"]
 atlas = ExtResource("2_umm34")
@@ -225,6 +228,36 @@ one_shot = true
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=147473751]
 libraries/ = SubResource("AnimationLibrary_nv72o")
 autoplay = &"run"
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=844026485]
+position = Vector2(0, 40)
+emitting = false
+amount = 10
+lifetime = 0.3
+one_shot = true
+explosiveness = 1.0
+emission_shape = 1
+emission_sphere_radius = 47.08
+spread = 180.0
+gravity = Vector2(0, 20)
+scale_amount_min = 2.0
+scale_amount_max = 4.0
+color = Color(0.48376602, 0.48376566, 1.92523e-07, 1)
+
+[node name="sounds" type="Node2D" parent="." unique_id=1265521508]
+
+[node name="click" type="AudioStreamPlayer2D" parent="sounds" unique_id=1192199923]
+process_mode = 3
+stream = ExtResource("3_mnfw6")
+volume_db = 14.717
+max_distance = 4096.0
+
+[node name="jump" type="AudioStreamPlayer2D" parent="sounds" unique_id=1729969365]
+stream = ExtResource("4_5xe0b")
+
+[node name="run" type="AudioStreamPlayer2D" parent="sounds" unique_id=1160979946]
+stream = ExtResource("5_hsv3e")
+volume_db = 22.895
 
 [connection signal="area_entered" from="slamarea" to="." method="_on_slamarea_area_entered"]
 [connection signal="timeout" from="slamarea/slamt" to="." method="_on_slamt_timeout"]

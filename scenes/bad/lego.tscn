@@ -1,17 +1,16 @@
 [gd_scene format=3 uid="uid://cff51u1666s7a"]
 
-[sub_resource type="QuadMesh" id="QuadMesh_erw1h"]
+[ext_resource type="Texture2D" uid="uid://gpyqa1d1ejym" path="res://assets/lego.png" id="1_g8rmw"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_erw1h"]
 size = Vector2(256, 24)
 
 [node name="lego" type="Area2D" unique_id=2008379586 groups=["hazard"]]
 
-[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=729951494]
-modulate = Color(0.3333648, 0.26615527, 0.47459072, 1)
-position = Vector2(-1.8417835e-05, -12)
-scale = Vector2(255.99997, 24)
-mesh = SubResource("QuadMesh_erw1h")
+[node name="MeshInstance2D" type="Sprite2D" parent="." unique_id=919450949]
+position = Vector2(-4.7683716e-07, -36)
+scale = Vector2(0.70000005, 0.8666667)
+texture = ExtResource("1_g8rmw")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1264703464]
 position = Vector2(0, -12)

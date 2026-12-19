@@ -1,43 +1,21 @@
 [gd_scene format=3 uid="uid://cyg1j8jr5876b"]
 
-[ext_resource type="Texture2D" uid="uid://bjawcfuaua7a1" path="res://icon.svg" id="1_20cga"]
 [ext_resource type="Script" uid="uid://di8ua5ob15443" path="res://scripts/chunk_1.gd" id="1_m1frc"]
+[ext_resource type="Texture2D" uid="uid://ckjla6qa8mha0" path="res://assets/fih.png" id="2_m1frc"]
 [ext_resource type="PackedScene" uid="uid://dok1aslpglm8f" path="res://scenes/hazspawn.tscn" id="3_20cga"]
-
-[sub_resource type="QuadMesh" id="QuadMesh_tv0cb"]
-
-[sub_resource type="QuadMesh" id="QuadMesh_erw1h"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_erw1h"]
-size = Vector2(1152, 66)
+[ext_resource type="Texture2D" uid="uid://cqv6xjj7pcy3d" path="res://assets/floor.png" id="4_m1frc"]
+[ext_resource type="Texture2D" uid="uid://bplheicbm1dr5" path="res://assets/bg.png" id="5_77mf4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tv0cb"]
-size = Vector2(320, 10)
+size = Vector2(192, 10)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_77mf4"]
+size = Vector2(1152, 66)
 
 [node name="chunk6" type="Node2D" unique_id=783851744]
 script = ExtResource("1_m1frc")
 metadata/_edit_vertical_guides_ = [-576.0, 576.0]
 metadata/_edit_horizontal_guides_ = [-320.0, 320.0]
-
-[node name="bg" type="MeshInstance2D" parent="." unique_id=1434586272]
-modulate = Color(0.13817629, 0.16250774, 0, 1)
-z_index = -2
-position = Vector2(-3.2424927e-05, -1.3113022e-05)
-scale = Vector2(1152.0001, 656.00006)
-mesh = SubResource("QuadMesh_tv0cb")
-
-[node name="floor" type="StaticBody2D" parent="." unique_id=434125888]
-position = Vector2(0, 312)
-
-[node name="MeshInstance2D" type="MeshInstance2D" parent="floor" unique_id=193153132]
-modulate = Color(0.32579562, 0.3257957, 0, 1)
-position = Vector2(-2.18153e-05, -21.999996)
-scale = Vector2(1152, 67.99999)
-mesh = SubResource("QuadMesh_erw1h")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="floor" unique_id=2137601196]
-position = Vector2(0, -23)
-shape = SubResource("RectangleShape2D_erw1h")
 
 [node name="Marker2D" type="Marker2D" parent="." unique_id=551445079]
 position = Vector2(576, 256)
@@ -45,33 +23,50 @@ position = Vector2(576, 256)
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=631494603]
 position = Vector2(584, 0)
 
-[node name="prop" type="StaticBody2D" parent="." unique_id=608611670]
+[node name="prop" type="StaticBody2D" parent="." unique_id=608611670 groups=["prop"]]
 
 [node name="prop" type="Sprite2D" parent="prop" unique_id=1764887228]
-modulate = Color(0.1801846, 0.15667155, 3.6098065e-08, 1)
 z_index = -2
-position = Vector2(7.9999924, -88.00001)
-scale = Vector2(2.5546875, 1.2500001)
-texture = ExtResource("1_20cga")
+position = Vector2(72, -8)
+scale = Vector2(0.76562494, 0.71875)
+texture = ExtResource("2_m1frc")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="prop" unique_id=775552057]
-position = Vector2(8, -19)
+position = Vector2(72, -48)
 shape = SubResource("RectangleShape2D_tv0cb")
 one_way_collision = true
 
 [node name="hazspawn" parent="." unique_id=892244517 instance=ExtResource("3_20cga")]
 
 [node name="ball" parent="hazspawn" index="0" unique_id=1065491292]
-position = Vector2(288, 256)
+position = Vector2(288, 248)
 
 [node name="lego" parent="hazspawn" index="1" unique_id=2008379586]
-position = Vector2(-264, 256)
+position = Vector2(-264, 248)
 
 [node name="fan" parent="hazspawn" index="2" unique_id=771390338]
 position = Vector2(0, -296)
 
 [node name="heli" parent="hazspawn" index="3" unique_id=1450763363]
 position = Vector2(-320, -64)
+
+[node name="floor" type="StaticBody2D" parent="." unique_id=456278065]
+position = Vector2(0, 312)
+
+[node name="MeshInstance2D" type="Sprite2D" parent="floor" unique_id=1347172418]
+position = Vector2(-0.0009765625, -24.500023)
+scale = Vector2(4.8000083, 1.9749988)
+texture = ExtResource("4_m1frc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="floor" unique_id=1498270033]
+position = Vector2(0, -23)
+shape = SubResource("RectangleShape2D_77mf4")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1567352573]
+z_index = -4
+position = Vector2(-3.0517578e-05, -36)
+scale = Vector2(2.8800004, 2.3666668)
+texture = ExtResource("5_77mf4")
 
 [connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]
 

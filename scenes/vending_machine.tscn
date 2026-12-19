@@ -1,20 +1,32 @@
 [gd_scene format=3 uid="uid://c2pboq7oms5gj"]
 
-[ext_resource type="Texture2D" uid="uid://bjawcfuaua7a1" path="res://icon.svg" id="1_b56hl"]
+[ext_resource type="Texture2D" uid="uid://dgb0clqdqk4bw" path="res://assets/vend.png" id="1_b56hl"]
+[ext_resource type="Script" uid="uid://cxlrfuygaksyw" path="res://scripts/vending_machine.gd" id="1_ehe3j"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_erw1h"]
-size = Vector2(192, 352)
+size = Vector2(216, 344)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_erw1h"]
+radius = 226.27417
 
 [node name="Vending Machine" type="Area2D" unique_id=1600599062 groups=["vend"]]
+script = ExtResource("1_ehe3j")
 metadata/_edit_horizontal_guides_ = [256.0]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1859383307]
-modulate = Color(2.7083335, 2.7083335, 2.7083335, 1)
 z_index = -1
-position = Vector2(0, 80)
-scale = Vector2(1.5, 2.75)
+position = Vector2(-20, 84)
+scale = Vector2(0.90625, 0.90000004)
 texture = ExtResource("1_b56hl")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2014205650]
-position = Vector2(0, 80)
+position = Vector2(-20, 84)
 shape = SubResource("RectangleShape2D_erw1h")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1582882535]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1593696246]
+position = Vector2(-8, 64)
+shape = SubResource("CircleShape2D_erw1h")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

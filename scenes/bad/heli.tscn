@@ -39,7 +39,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_erw1h"]
-size = Vector2(80, 48)
+size = Vector2(112, 72)
 
 [sub_resource type="Animation" id="Animation_60dm0"]
 length = 0.001
@@ -132,9 +132,10 @@ _data = {
 [node name="MeshInstance2D" type="AnimatedSprite2D" parent="." unique_id=1584151512]
 modulate = Color(0.07787504, 0.31561652, 1, 1)
 position = Vector2(-128, 0)
-scale = Vector2(0.6666667, 0.6)
+scale = Vector2(0.9333333, 0.90000004)
 sprite_frames = SubResource("SpriteFrames_erw1h")
-frame_progress = 0.12697658
+autoplay = "default"
+frame_progress = 0.226527
 flip_h = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1069573797]

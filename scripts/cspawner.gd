@@ -14,7 +14,7 @@ func _process(_delta: float) -> void:
 	if cspawned != limit:
 		if player.global_position.x + 2000 > nspawn:
 			spawnchunk()
-	if cspawned % 10 == 0:
+	if cspawned % 10 == 0 and cspawned != limit:
 		vendspawn()
 	if cspawned == limit:
 		win()

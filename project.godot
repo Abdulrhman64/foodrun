@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="run"
-run/main_scene="uid://jvwk3uja1n1g"
+run/main_scene="uid://b1yepnoar61rn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
@@ -26,6 +26,7 @@ player=""
 hazard=""
 vend=""
 win=""
+prop=""
 
 [input]
 

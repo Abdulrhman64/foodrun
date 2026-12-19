@@ -8,7 +8,7 @@ extends Node2D
 @onready var collh = heli.get_child(1)
 @onready var collf = fan.get_child(1)
 func _ready():
-	var rand = randi_range(1, 4)
+	var rand = randi_range(1, 7)
 	ball.hide()
 	collb.disabled = true
 	lego.hide()
@@ -29,3 +29,18 @@ func _ready():
 	elif rand == 4:
 		fan.show()
 		collf.disabled = false
+	elif rand == 5:
+		fan.show()
+		collf.disabled = false
+		ball.show()
+		collb.disabled = false
+	elif rand == 6:
+		heli.show()
+		collh.disabled = false
+		lego.show()
+		colll.disabled = false
+	elif rand == 7:
+		ball.show()
+		collb.disabled = false
+		lego.show()
+		colll.disabled = false
